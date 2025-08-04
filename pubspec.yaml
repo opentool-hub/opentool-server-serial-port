@@ -1,7 +1,7 @@
 name: serial_port_tool
 description: A Serial Port for OpenTool, allowing OpenTool call to operator Serial Port.
 version: 1.0.0
-repository: https://github.com/LiteVar/opentool_hub/serial_port
+repository: https://github.com/opentool-hub/opentool-server-serial-port
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
