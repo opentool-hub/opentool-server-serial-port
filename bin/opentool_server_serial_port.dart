@@ -42,7 +42,7 @@ void main(List<String> arguments) async {
           String? version = command['version'];
           if(version != null) defaultVersion = version;
           else version = defaultVersion;
-          final toolPort = command['toolPort']??TOOL_PORT;
+          final toolPort = command['toolPort']? TOOL_PORT : int.parse(command['toolPort']);
           final apiKeys = command['apiKeys'] as List<String>?;
           await startSerialPortTool(version: version, port: toolPort, apiKeys: apiKeys);
           break;
