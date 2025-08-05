@@ -3,6 +3,8 @@ import 'package:args/args.dart';
 import 'package:opentool_dart/opentool_dart.dart';
 import 'package:serial_port_tool/serial_port_tool.dart';
 
+/// The command-line format follows [OpenTool Server Command-Line Interface Guidelines](https://github.com/opentool-hub/opentool-spec/blob/master/opentool-server-cli-guidelines-en.md).
+
 const String TOOL_NAME = "SERIAL_PORT";
 const String CMD = "serial_port";
 String defaultVersion = "1.0.0";
