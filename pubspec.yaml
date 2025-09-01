@@ -9,8 +9,7 @@ environment:
 dependencies:
   args: ^2.5.0
   libserialport: ^0.3.0+1
-  opentool_dart:
-    path: ../opentool-dart
+  opentool_dart: ^1.1.0
 
 dev_dependencies:
 
