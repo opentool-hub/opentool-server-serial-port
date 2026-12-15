@@ -1,0 +1,6 @@
+RUN npm ci
+RUN npm run build
+
+WORKDIR .
+ENTRYPOINT ["node"]
+CMD ["dist/index.js"]

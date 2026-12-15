@@ -1,0 +1,306 @@
+{
+  "opentool": "1.0.0",
+  "info": {
+    "title": "Serial Port Server",
+    "version": "0.1.0"
+  },
+  "functions": [
+    {
+      "name": "listPorts",
+      "description": "List serial ports visible to the host system.",
+      "parameters": [],
+      "return": {
+        "name": "ports",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ports": {
+              "type": "array",
+              "items": { "$ref": "#/schemas/SerialPortInfo" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "open",
+      "description": "Open a serial port connection.",
+      "parameters": [
+        { "name": "path", "schema": { "type": "string" }, "required": true },
+        { "name": "baudRate", "schema": { "type": "integer" }, "required": true },
+        { "name": "dataBits", "schema": { "type": "integer" }, "required": false },
+        { "name": "stopBits", "schema": { "type": "number" }, "required": false },
+        { "name": "parity", "schema": { "type": "string" }, "required": false },
+        { "name": "rtscts", "schema": { "type": "boolean" }, "required": false },
+        { "name": "xon", "schema": { "type": "boolean" }, "required": false },
+        { "name": "xoff", "schema": { "type": "boolean" }, "required": false },
+        { "name": "xany", "schema": { "type": "boolean" }, "required": false },
+        { "name": "hupcl", "schema": { "type": "boolean" }, "required": false },
+        { "name": "lock", "schema": { "type": "boolean" }, "required": false }
+      ],
+      "return": {
+        "name": "connection",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "connection": { "$ref": "#/schemas/SerialConnection" }
+          }
+        }
+      }
+    },
+    {
+      "name": "close",
+      "description": "Close an open serial port connection.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true }
+      ],
+      "return": {
+        "name": "connection",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "connection": { "$ref": "#/schemas/SerialConnection" }
+          }
+        }
+      }
+    },
+    {
+      "name": "write",
+      "description": "Write data to a serial port connection.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true },
+        { "name": "data", "schema": { "type": "string" }, "required": true },
+        { "name": "encoding", "schema": { "$ref": "#/schemas/DataEncoding" }, "required": false },
+        { "name": "drain", "schema": { "type": "boolean" }, "required": false }
+      ],
+      "return": {
+        "name": "writeResult",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "bytesWritten": { "type": "integer" },
+            "connection": { "$ref": "#/schemas/SerialConnection" }
+          }
+        }
+      }
+    },
+    {
+      "name": "read",
+      "description": "Read and consume data from the connection's internal receive buffer.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true },
+        { "name": "maxBytes", "schema": { "type": "integer" }, "required": false },
+        { "name": "encoding", "schema": { "$ref": "#/schemas/DataEncoding" }, "required": false }
+      ],
+      "return": {
+        "name": "readResult",
+        "schema": { "$ref": "#/schemas/ReadResult" }
+      }
+    },
+    {
+      "name": "request",
+      "description": "Write data and wait for a serial response until delimiter, maxBytes, first data event, or timeout.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true },
+        { "name": "data", "schema": { "type": "string" }, "required": true },
+        { "name": "encoding", "schema": { "$ref": "#/schemas/DataEncoding" }, "required": false },
+        { "name": "responseEncoding", "schema": { "$ref": "#/schemas/DataEncoding" }, "required": false },
+        { "name": "delimiter", "schema": { "type": "string" }, "required": false },
+        { "name": "timeoutMs", "schema": { "type": "integer" }, "required": false },
+        { "name": "maxBytes", "schema": { "type": "integer" }, "required": false }
+      ],
+      "return": {
+        "name": "requestResult",
+        "schema": { "$ref": "#/schemas/RequestResult" }
+      }
+    },
+    {
+      "name": "flush",
+      "description": "Flush serial port buffers and clear the server-side receive buffer.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true }
+      ],
+      "return": {
+        "name": "connection",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "connection": { "$ref": "#/schemas/SerialConnection" }
+          }
+        }
+      }
+    },
+    {
+      "name": "drain",
+      "description": "Wait until pending writes are transmitted.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true }
+      ],
+      "return": {
+        "name": "connection",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "connection": { "$ref": "#/schemas/SerialConnection" }
+          }
+        }
+      }
+    },
+    {
+      "name": "setSignals",
+      "description": "Set serial control signals.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true },
+        { "name": "brk", "schema": { "type": "boolean" }, "required": false },
+        { "name": "dtr", "schema": { "type": "boolean" }, "required": false },
+        { "name": "rts", "schema": { "type": "boolean" }, "required": false },
+        { "name": "cts", "schema": { "type": "boolean" }, "required": false }
+      ],
+      "return": {
+        "name": "connection",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "connection": { "$ref": "#/schemas/SerialConnection" }
+          }
+        }
+      }
+    },
+    {
+      "name": "getSignals",
+      "description": "Get serial control signal states.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true }
+      ],
+      "return": {
+        "name": "signals",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "signals": { "$ref": "#/schemas/SerialSignals" }
+          }
+        }
+      }
+    },
+    {
+      "name": "get",
+      "description": "Get one managed serial connection.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true }
+      ],
+      "return": {
+        "name": "connection",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "connection": { "$ref": "#/schemas/SerialConnection" }
+          }
+        }
+      }
+    },
+    {
+      "name": "listConnections",
+      "description": "List serial connections managed by this server process.",
+      "parameters": [],
+      "return": {
+        "name": "connections",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "connections": {
+              "type": "array",
+              "items": { "$ref": "#/schemas/SerialConnection" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "subscribe",
+      "description": "Stream serial port events from a connection until it closes.",
+      "parameters": [
+        { "name": "connectionId", "schema": { "type": "string" }, "required": true },
+        { "name": "replayBacklog", "schema": { "type": "boolean" }, "required": false },
+        { "name": "encoding", "schema": { "$ref": "#/schemas/DataEncoding" }, "required": false }
+      ],
+      "return": null,
+      "stream": {
+        "data": {
+          "name": "event",
+          "schema": { "$ref": "#/schemas/SerialEvent" }
+        }
+      }
+    }
+  ],
+  "schemas": {
+    "DataEncoding": {
+      "type": "string",
+      "enum": ["utf8", "hex", "base64"]
+    },
+    "SerialPortInfo": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "manufacturer": { "type": "string" },
+        "serialNumber": { "type": "string" },
+        "pnpId": { "type": "string" },
+        "locationId": { "type": "string" },
+        "productId": { "type": "string" },
+        "vendorId": { "type": "string" }
+      }
+    },
+    "SerialConnection": {
+      "type": "object",
+      "properties": {
+        "connectionId": { "type": "string" },
+        "path": { "type": "string" },
+        "baudRate": { "type": "integer" },
+        "dataBits": { "type": "integer" },
+        "stopBits": { "type": "number" },
+        "parity": { "type": "string" },
+        "isOpen": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "closedAt": { "type": "string" },
+        "bytesRead": { "type": "integer" },
+        "bytesWritten": { "type": "integer" }
+      }
+    },
+    "SerialSignals": {
+      "type": "object",
+      "properties": {
+        "brk": { "type": "boolean" },
+        "cts": { "type": "boolean" },
+        "dsr": { "type": "boolean" },
+        "dtr": { "type": "boolean" },
+        "rts": { "type": "boolean" },
+        "dcd": { "type": "boolean" }
+      }
+    },
+    "SerialEvent": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "connectionId": { "type": "string" },
+        "data": { "type": "string" },
+        "encoding": { "$ref": "#/schemas/DataEncoding" },
+        "message": { "type": "string" },
+        "occurredAt": { "type": "string" }
+      }
+    },
+    "ReadResult": {
+      "type": "object",
+      "properties": {
+        "data": { "type": "string" },
+        "bytesRead": { "type": "integer" }
+      }
+    },
+    "RequestResult": {
+      "type": "object",
+      "properties": {
+        "data": { "type": "string" },
+        "bytesRead": { "type": "integer" },
+        "timedOut": { "type": "boolean" }
+      }
+    }
+  }
+}

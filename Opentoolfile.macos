@@ -1,0 +1,7 @@
+RUN npm ci
+RUN npm run build
+RUN cp "$(which node)" ./node
+
+WORKDIR .
+ENTRYPOINT ["./node"]
+CMD ["dist/index.js"]
